@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bwire Peter Makaro's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1a30; /* Dark Blue */
+            color: #e2e8f0; /* Light Gray */
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .card {
+            background-color: #1a273b; /* Slightly lighter blue */
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+        }
+        .work-card {
+            background-color: #2a3850;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .work-card:hover {
+            transform: scale(1.02);
+        }
+        /* About Me pulse animation */
+        .about-me-card {
+            animation: pulse-animation 3s infinite ease-in-out;
+        }
+        @keyframes pulse-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
+        /* Welcome Note Animation */
+        .fade-text {
+            animation: fadeInOut 5s infinite ease-in-out;
+            text-align: center;
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        /* Marquee Animation */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+            perspective: 500px;
+        }
+        .marquee h1 {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee-animation 15s linear infinite;
+            transform-origin: bottom center;
+            transform: rotateX(15deg);
+        }
+        @keyframes marquee-animation {
+            0%   { transform: translate3d(0, 0, 0) rotateX(15deg); }
+            100% { transform: translate3d(-100%, 0, 0) rotateX(15deg); }
+        }
+        /* Color change animation for the title */
+        .color-change-text {
+            animation: color-change 10s infinite;
+        }
+        @keyframes color-change {
+            0% { color: #f7d54b; } /* Yellow */
+            25% { color: #ef4444; } /* Red */
+            50% { color: #3b82f6; } /* Blue */
+            75% { color: #10b981; } /* Green */
+            100% { color: #f7d54b; } /* Yellow */
+        }
+        .slideshow-container {
+            position: relative;
+            max-width: 600px;
+            margin: auto;
+        }
+        .mySlides {
+            display: none;
+            text-align: center;
+        }
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+        @keyframes fade {
+            from {opacity: .4}
+            to {opacity: 1}
+        }
+        .dot {
+            cursor: pointer;
+            height: 15px;
+            width: 15px;
+            margin: 0 2px;
+            background-color: #f7d54b;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+        .active-dot {
+            background-color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="container bg-gray-800 rounded-3xl shadow-2xl p-8 lg:p-12 space-y-8">
+        <!-- 3D Marquee Title -->
+        <div class="marquee overflow-hidden rounded-xl border-4 border-yellow-400 p-2">
+            <h1 class="text-4xl lg:text-5xl font-extrabold py-4 inline-block color-change-text">Bwire Peter Makaro's Portfolio</h1>
+        </div>
+
+        <!-- Welcome Note -->
+        <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center fade-text">Welcome to my portfolio!</h2>
+
+        <!-- About Me Section -->
+        <section class="card about-me-card">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-4">About Me</h2>
+            <div class="flex flex-col items-center mb-4">
+                <!-- Add your passport photo here -->
+            </div>
+            <p id="about-me-text" class="text-lg text-gray-300 leading-relaxed mb-4">
+                I am a Tanzanian freelance writer, translator, and educator with proven experience in content creation, editorial work, and language instruction. I specialize in English - Swahili translation, article writing, resume & CV writing, and personalized Swahili teaching for global learners. My mission is to help individuals and businesses communicate with clarity and impact.
+            </p>
+            <button onclick="toggleDetails('about-me-text', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+        </section>
+
+        <!-- Services Section with Slideshow -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center">Services</h2>
+            <div class="slideshow-container">
+                <!-- Slides -->
+                <div class="mySlides fade">
+                    <p class="text-xl font-medium text-gray-200">Article & Blog Writing</p>
+                    <p class="text-gray-400">(news, creative, professional)</p>
+                </div>
+                <div class="mySlides fade">
+                    <p class="text-xl font-medium text-gray-200">Resume & CV Writing</p>
+                    <p class="text-gray-400">(ATS-friendly, tailored for each industry)</p>
+                </div>
+                <div class="mySlides fade">
+                    <p class="text-xl font-medium text-gray-200">Editing & Proofreading</p>
+                    <p class="text-gray-400">(academic, creative, business documents)</p>
+                </div>
+                <div class="mySlides fade">
+                    <p class="text-xl font-medium text-gray-200">English - Swahili Translation</p>
+                    <p class="text-gray-400">(accurate, culturally adapted)</p>
+                </div>
+                <div class="mySlides fade">
+                    <p class="text-xl font-medium text-gray-200">Swahili Lessons</p>
+                    <p class="text-gray-400">(beginner to advanced, online tutoring)</p>
+                </div>
+            </div>
+            <div class="flex justify-center mt-4 space-x-2">
+                <span class="dot" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </section>
+
+        <!-- Work Experiences Section -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center">Work Experiences</h2>
+            <div class="space-y-6">
+                <!-- UWL Experience -->
+                <div class="work-card">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Editor, Proofreader and Translator at United World Literature (UWL)</h3>
+                    <ul id="uwl-details" class="list-disc list-inside text-gray-300 space-y-1 work-details hidden">
+                        <li>Translated articles from English to Swahili and Swahili to English.</li>
+                        <li>Edited articles and books for international standards.</li>
+                        <li>Collaborated with the team to oversee UWL Media House.</li>
+                        <li>Proofread and reviewed writings for quality.</li>
+                    </ul>
+                    <button onclick="toggleDetails('uwl-details', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+                </div>
+                <!-- Opera News Experience -->
+                <div class="work-card">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Writer and News Specialist at Opera News</h3>
+                    <ul id="opera-details" class="list-disc list-inside text-gray-300 space-y-1 work-details hidden">
+                        <li>Researched news topics for accurate information.</li>
+                        <li>Captured high-quality photos and videos for news articles.</li>
+                        <li>Wrote clear, engaging news articles that highlight key details.</li>
+                        <li>Crafted, tailored and translated international news.</li>
+                    </ul>
+                    <button onclick="toggleDetails('opera-details', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+                </div>
+                <!-- Scooper News Experience -->
+                <div class="work-card">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Content Specialist and News Editor at Scooper News</h3>
+                    <ul id="scooper-details" class="list-disc list-inside text-gray-300 space-y-1 work-details hidden">
+                        <li>Wrote compelling editorial articles and maintained high quality.</li>
+                        <li>Enhanced fellow writers' articles for better quality.</li>
+                        <li>Oversaw social media platforms, engaging audiences with targeted content.</li>
+                        <li>Worked with the team to refine news labeling strategies.</li>
+                    </ul>
+                    <button onclick="toggleDetails('scooper-details', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strengths Section -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-4">Strengths</h2>
+            <ul class="list-disc list-inside text-lg text-gray-300 space-y-2 hidden" id="strengths-list">
+                <li>Bilingual fluency in English & Swahili</li>
+                <li>3+ years of writing and editorial experience</li>
+                <li>Professional, detail-oriented, and deadline-driven</li>
+                <li>Academic background in English & Kiswahili (BA Education, Mzumbe University)</li>
+            </ul>
+            <button onclick="toggleDetails('strengths-list', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-4">Contact</h2>
+            <div class="text-lg text-gray-300 space-y-2 hidden" id="contact-info">
+                <p><strong>Email:</strong> bwiremakaro@gmail.com</p>
+                <p><strong>Phone:</strong> +255 781 117 565</p>
+                <p><strong>Platforms:</strong> Fiverr | Upwork | LinkedIn</p>
+            </div>
+            <button onclick="toggleDetails('contact-info', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+        </section>
+
+        <!-- Book Now Section -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center">Book Now</h2>
+            <div id="book-now-details" class="text-lg text-gray-300 space-y-4 hidden">
+                <p>
+                    <span class="font-semibold text-white">Call:</span>
+                    <a href="tel:+255781117565" class="text-yellow-400 hover:underline">+255 781 117 565</a>
+                </p>
+                <p>
+                    <span class="font-semibold text-white">WhatsApp:</span>
+                    <a href="https://wa.me/255781117565" target="_blank" class="text-yellow-400 hover:underline">+255 781 117 565</a>
+                </p>
+                <p>
+                    <span class="font-semibold text-white">Email:</span>
+                    <a href="mailto:bwiremakaro@gmail.com" class="text-yellow-400 hover:underline">bwiremakaro@gmail.com</a>
+                </p>
+                <p>
+                    <span class="font-semibold text-white">Location:</span> Tanzania, Dar es Salaam (GMT+3)
+                </p>
+                <p>
+                    <span class="font-semibold text-white">Available Hours:</span> 9:00 AM - 7:00 PM (GMT+3)
+                </p>
+                <p>
+                    <span class="font-semibold text-white">Price:</span> $10 - $20 USD/hr
+                </p>
+            </div>
+            <button onclick="toggleDetails('book-now-details', this)" class="read-more-btn text-yellow-400 hover:underline">Read more</button>
+        </section>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active-dot", "");
+            }
+            slides[slideIndex-1].style.display = "block";
+            dots[slideIndex-1].className += " active-dot";
+            setTimeout(showSlides, 4000); // Change slide every 4 seconds
+        }
+
+        function currentSlide(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active-dot", "");
+            }
+            slides[n].style.display = "block";
+            dots[n].className += " active-dot";
+            slideIndex = n + 1; // Update slideIndex to prevent immediate jump in auto-slideshow
+        }
+
+        function toggleDetails(elementId, button) {
+            const details = document.getElementById(elementId);
+            if (details) {
+                if (details.classList.contains('hidden')) {
+                    details.classList.remove('hidden');
+                    button.textContent = 'Show less';
+                } else {
+                    details.classList.add('hidden');
+                    button.textContent = 'Read more';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
